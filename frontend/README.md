@@ -1,16 +1,103 @@
-# React + Vite
+Cevichería El Sabor Marino (Fullstack Django + React + Vite + Docker)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web moderna para la gestión de una cevichería, con interfaz interactiva en React, animaciones marinas y sistema de pedidos. Ahora lista para ejecutarse con Docker.
 
-Currently, two official plugins are available:
+Vista previa
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+¡Explora la experiencia marina en tu pantalla!
 
-## React Compiler
+Características
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🐟 Animaciones marinas (peces, burbujas, algas)
 
-## Expanding the ESLint configuration
+🍽️ Menú interactivo de platos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🛒 Carrito de compras dinámico con React
+
+🎨 Diseño moderno y atractivo
+
+📱 Responsive (celulares y tablets)
+
+⚡ Interfaz rápida gracias a React + Vite
+
+🐳 Ejecución completa con Docker
+
+Tecnologías usadas
+Tecnología	Descripción
+🐍 Python	Backend con Django
+🌐 HTML5	Estructura web básica
+🎨 CSS3	Estilos y animaciones
+⚡ JavaScript	Interactividad general
+⚛ React	Frontend SPA dinámico
+⚡ Vite	Bundler para React
+🐳 Docker	Contenedores Backend + Frontend
+Estructura del proyecto
+SEVICHERIA/
+│── backend/
+│   ├── config/
+│   ├── core/
+│   ├── menu/
+│   ├── db.sqlite3
+│   ├── manage.py
+│   └── requirements.txt
+│
+│── frontend/
+│   ├── node_modules/
+│   ├── public/
+│   │   └── vite.svg
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+│
+│── docker-compose.yml
+│── Dockerfile
+│── README.md
+Instalación y ejecución con Docker
+
+1️⃣ Clonar el repositorio:
+
+git clone https://github.com/diazdavilajesus16-stack/Sevicheria-Mar-sabroso.git
+cd Sevicheria-Mar-sabroso
+
+2️⃣ Construir y levantar los contenedores:
+
+docker-compose up --build
+
+Esto hará todo: instalar dependencias, construir la app React y levantar Django + React juntos.
+
+3️⃣ Acceder a las aplicaciones:
+
+Frontend (React): http://localhost:5173/
+
+
+Los contenedores están conectados y listos para comunicación vía API REST.
+
+Nota: Para que React consuma datos de Django, asegúrate de tener CORS configurado (django-cors-headers) y crear tus vistas JSON o API REST.
+
+Próximas mejoras
+
+💳 Integración de pagos
+
+🔐 Sistema de autenticación de usuarios
+
+📦 Gestión avanzada de pedidos
+
+☁️ Despliegue en servidor cloud (Render / Railway)
+
+🐙 Animaciones más interactivas con React y CSS
+
+Autor
+
+Teresa Diaz 💙
+📍 Perú
+💻 Estudiante de Ingeniería de Software SENATI
+
+Frase del proyecto
+
+"El mejor sabor del mar, ahora en la web" 🌊🐟

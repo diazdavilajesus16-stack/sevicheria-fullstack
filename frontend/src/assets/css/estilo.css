@@ -1,0 +1,819 @@
+/* RESET GENERAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+
+/* BODY */
+
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* permite que la página crezca */
+  background: url("../img/fondo-mar.png");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow-x: hidden; /* evita scroll horizontal */
+}
+
+
+/* Navbar principal */
+.navbar { 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: fixed;
+  top: 0;
+  width: 95%;
+  margin: 20px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Logo dentro de la navbar */
+.logo img{
+  height:80px;
+  width:auto;
+  max-width:150px;
+  object-fit:contain;
+
+  transition:all 0.3s ease;
+}
+
+/* efecto al pasar el cursor */
+.logo img:hover{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 10px rgba(255,215,0,0.8));
+}
+
+
+/* LOGO */
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+
+/* TEXTO */
+
+.logo p {
+  margin: 0;
+  font-size: 28px;       /* letras grandes */
+  letter-spacing: 2px;
+  font-weight: 700;
+
+  /* Fuente elegante y clásica */
+  font-family: 'Cinzel', serif;
+
+  /* Gradiente dorado brillante */
+  background: linear-gradient(
+    180deg,
+    #fff7c0,  /* dorado muy claro */
+    #ffe066,  /* dorado medio brillante */
+    #ffd700   /* dorado puro */
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Sombra ligera para resaltar */
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+/* MENU */
+
+nav a:not(.btn-reserva){
+
+display:inline-block;
+margin:0 20px;
+text-decoration:none;
+font-weight:600;
+letter-spacing:1px;
+
+/* color dorado */
+background: linear-gradient(90deg,#fff4b0,#ffd700,#ffbf00,#d4a017);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+transition:0.3s;
+
+}
+nav a:hover{
+
+transform:scale(1.08);
+
+text-shadow:
+0 0 8px rgba(255,215,0,0.8),
+0 0 15px rgba(255,215,0,0.5);
+
+}
+
+
+
+/* BOTON RESERVA – Oro Realista con reflejo */
+a.btn-reserva{
+  position:relative;
+  display:inline-block;
+  padding:10px 24px;
+  border-radius:40px;
+  font-weight:700;
+  color:#ffffff;
+  font-family:'Poppins', sans-serif;
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  border:2px solid #ffd700;
+  text-decoration:none;
+
+  background:linear-gradient(
+  180deg,
+  #fff9d6,
+  #ffd700,
+  #ffbf00
+  );
+
+  overflow:hidden;
+}
+
+/* TEXTO */
+.btn-reserva span{
+  position:relative;
+  z-index:5;
+}
+
+/* BRILLO */
+a.btn-reserva::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+  120deg,
+  transparent,
+  rgba(255,255,255,0.6),
+  transparent
+  );
+
+  animation:gold-shine 3s infinite;
+  z-index:1;
+}
+
+@keyframes gold-shine{
+0%{left:-100%;}
+100%{left:100%;}
+}
+/* HERO */
+
+.hero{
+position:relative;
+text-align:center;
+margin-top:150px;
+z-index:2;
+animation: hero-fade 1.5s ease;
+}
+
+/* TITULO PRINCIPAL */
+.hero h1{
+font-family:'Playfair Display', serif;
+font-size:75px;
+letter-spacing:5px;
+line-height:1.2;
+
+/* degradado dorado premium */
+background: linear-gradient(
+90deg,
+#fff9d6,
+#ffd700,
+#ffb300,
+#ffd700,
+#fff9d6
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+/* brillo elegante */
+text-shadow:
+0 3px 6px rgba(0,0,0,0.35),
+0 0 15px rgba(255,215,0,0.9),
+0 0 30px rgba(255,200,0,0.6);
+
+/* animación brillo */
+animation: shine 4s linear infinite;
+}
+
+/* TEXTO DESCRIPTIVO */
+.hero p{
+margin-top:22px;
+font-family:'Poppins', sans-serif;
+font-size:22px;
+color:#f0f0f0;
+letter-spacing:2px;
+font-weight:300;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+
+/* sombra suave */
+text-shadow:
+0 2px 8px rgba(0,0,0,0.6),
+0 0 10px rgba(255,255,255,0.15);
+
+opacity:0.95;
+}
+
+/* LINEA DECORATIVA */
+.hero p::after{
+content:"";
+display:block;
+width:140px;
+height:3px;
+margin:18px auto 0;
+background: linear-gradient(90deg,#ffd700,#ffb300,#ffd700);
+border-radius:3px;
+box-shadow:0 0 10px rgba(255,215,0,0.8);
+}
+
+/* ANIMACION DE BRILLO */
+@keyframes shine{
+
+0%{
+background-position:-200px;
+}
+
+100%{
+background-position:200px;
+}
+
+}
+
+/* ANIMACION DE ENTRADA */
+@keyframes hero-fade{
+
+0%{
+opacity:0;
+transform:translateY(20px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+/* CONTENEDOR DEL CARRUSEL */
+
+.menu-carousel{
+margin-top:30px;
+}
+
+/* CARD */
+
+.card{
+
+width:100%;
+max-width:230px;
+margin:0;
+
+padding:22px;
+border-radius:22px;
+
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+
+border:2px solid rgba(255,215,0,0.7);
+
+box-shadow:
+0 15px 40px rgba(0,0,0,0.6),
+0 0 15px rgba(255,215,0,0.3);
+
+text-align:center;
+position:relative;
+
+transition:all .5s ease;
+overflow:hidden;
+
+}
+.numero{
+
+position:absolute;
+top:10px;
+left:10px;
+
+background:linear-gradient(
+180deg,
+#fff8cc,
+#ffd700,
+#ffbf00
+);
+
+color:black;
+font-weight:bold;
+
+width:30px;
+height:30px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:50%;
+
+box-shadow:
+0 3px 10px rgba(0,0,0,0.5);
+
+}
+
+
+
+/* BRILLO PREMIUM */
+
+.card::before{
+
+content:"";
+position:absolute;
+top:-60%;
+left:-60%;
+
+width:200%;
+height:200%;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255, 255, 255, 0.116),
+transparent
+);
+
+transform:rotate(25deg);
+
+animation:shine 6s infinite;
+
+}
+
+@keyframes shine{
+
+0%{left:-60%;}
+100%{left:140%;}
+
+}
+
+
+/* HOVER */
+
+.card:hover{
+
+transform:translateY(-12px) scale(1.05);
+
+box-shadow:
+0 30px 70px rgba(0,0,0,0.8),
+0 0 25px rgba(255,215,0,0.8);
+
+border-color:#ffbf00;
+
+}
+
+
+/* IMAGEN */
+
+.card img{
+
+width:100%;
+border-radius:14px;
+margin-bottom:12px;
+
+transition:.5s;
+
+}
+
+.card:hover img{
+
+transform:scale(1.12);
+
+}
+
+
+/* TITULO */
+
+.card h3{
+
+margin:12px 0;
+font-size:20px;
+
+}
+
+
+/* TEXTO */
+
+.card p{
+
+font-size:14px;
+margin-bottom:16px;
+opacity:.9;
+
+}
+
+
+/* BOTON */
+
+.card button{
+  position: relative;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 40px; /* igual que .btn-reserva */
+  font-weight: 700;
+  cursor: pointer;
+  color: #4a3200;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  border: 2px solid #ffd700;
+  overflow: hidden;
+  transition: all 0.35s ease;
+
+  /* gradiente oro premium */
+  background: linear-gradient(
+    180deg,
+    #fff9d6 0%,
+    #ffe066 25%,
+    #ffd700 50%,
+    #ffbf00 75%,
+    #fff3a0 100%
+  );
+
+  /* sombra lujo */
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.4),
+    inset 0 2px 6px rgba(255,255,255,0.6);
+}
+
+/* brillo animado tipo metal */
+.card button::before{
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.5) 0%,
+    rgba(255,255,255,0.15) 40%,
+    rgba(255,255,255,0.5) 80%
+  );
+  transform: rotate(25deg);
+  animation: gold-shine 4s infinite;
+}
+
+/* efecto hover premium */
+.card button:hover{
+  transform: translateY(-4px) scale(1.08);
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.5),
+    0 0 15px rgba(255,215,0,0.8),
+    inset 0 2px 8px rgba(255,255,255,0.8);
+}
+.card button span {
+  font-family: 'Playfair Display', serif; /* elegante, con serifas */
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #4a3200;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* animación del brillo */
+@keyframes gold-shine{
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
+/* CARDS EN EL CARRUSEL */
+.owl-item .card{
+transform:scale(1);
+opacity:1;
+}
+
+/* CONTENEDOR DEL CARRUSEL */
+.menu-carousel{
+max-width:900px;
+margin:40px auto;
+}
+
+/* ESTRUCTURA DEL CARRUSEL */
+.owl-carousel{
+width:100%;
+}
+
+.owl-carousel .owl-stage{
+display:flex;
+align-items:center;
+}
+
+/* CENTRAR CADA CARD */
+.owl-carousel .owl-item{
+display:flex;
+justify-content:center;
+}
+/* PECES */
+
+.fish{
+position:absolute;
+width:80px;
+opacity:0.9;
+
+animation: swim 25s ease-in-out infinite;
+}
+.fish1{ top:10%; }
+.fish2{ top:30%; }
+.fish3{ top:50%; }
+.fish4{ top:70%; }
+.fish5{ top:20%; }
+.fish6{ top:40%; }
+.fish7{ top:60%; }
+.fish8{ top:80%; }
+.fish9{ top:35%; }
+
+
+/* POSICION DE CADA PEZ */
+
+.fish1{
+top:15%;
+animation: swim-right 18s ease-in-out infinite;
+}
+
+.fish2{
+top:30%;
+animation: swim-left 22s ease-in-out infinite;
+}
+
+.fish3{
+top:45%;
+animation: swim-right 20s ease-in-out infinite;
+}
+
+.fish4{
+top:60%;
+animation: swim-left 25s ease-in-out infinite;
+}
+
+.fish5{
+top:75%;
+animation: swim-right 19s ease-in-out infinite;
+}
+
+.fish6{
+top:25%;
+animation: swim-left 23s ease-in-out infinite;
+}
+
+.fish7{
+top:50%;
+animation: swim-right 21s ease-in-out infinite;
+}
+
+.fish8{
+top:70%;
+animation: swim-left 26s ease-in-out infinite;
+}
+
+.fish9{
+top:85%;
+animation: swim-right 24s ease-in-out infinite;
+}
+.fish1{ animation-duration:20s; }
+.fish2{ animation-duration:24s; }
+.fish3{ animation-duration:18s; }
+.fish4{ animation-duration:26s; }
+.fish5{ animation-duration:22s; }
+.fish6{ animation-duration:21s; }
+.fish7{ animation-duration:27s; }
+.fish8{ animation-duration:23s; }
+.fish9{ animation-duration:25s; }
+
+/* ANIMACION DE NADO */
+
+@keyframes swim-right{
+
+0%{
+left:-150px;
+transform: translateY(0) rotate(0deg);
+}
+
+25%{
+transform: translateY(-20px) rotate(-3deg);
+}
+
+50%{
+transform: translateY(15px) rotate(2deg);
+}
+
+75%{
+transform: translateY(-15px) rotate(-2deg);
+}
+
+100%{
+left:110%;
+transform: translateY(0) rotate(0deg);
+}
+
+}
+@keyframes swim-left{
+
+0%{
+right:-150px;
+transform: scaleX(-1) translateY(0);
+}
+
+25%{
+transform: scaleX(-1) translateY(-20px);
+}
+
+50%{
+transform: scaleX(-1) translateY(15px);
+}
+
+75%{
+transform: scaleX(-1) translateY(-15px);
+}
+
+100%{
+right:110%;
+transform: scaleX(-1) translateY(0);
+}
+
+}
+/* FOOTER GENERAL */
+.footer {
+  width: 100%;
+  background: linear-gradient(90deg,#ffd700,#ffb300,#ffdd66);
+  color:#4a3200;
+  font-family:'Poppins', sans-serif;
+  padding:60px 0 30px 0;
+  box-shadow:0 -6px 25px rgba(0,0,0,0.35);
+  margin-top:250px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  max-width:1200px;
+  margin:auto;
+  gap:60px;
+  padding:0 40px;
+
+  font-size:16px;
+}
+
+/* COLUMNAS */
+.footer-container div{
+  flex:1;
+  min-width:220px;
+  transition:0.35s ease;
+  padding:10px;
+}
+
+/* EFECTO PREMIUM AL PASAR EL CURSOR */
+.footer-container div:hover{
+  transform:translateY(-6px);
+  text-shadow:0 0 10px rgba(255,215,0,0.5);
+}
+
+/* TITULOS DEL FOOTER */
+.footer-container h3{
+  font-size:22px;
+  margin-bottom:15px;
+  font-weight:700;
+  letter-spacing:1px;
+
+  background:linear-gradient(90deg,#fff7c0,#ffd700,#ffbf00);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* LINEA DECORATIVA DEBAJO DEL TITULO */
+.footer-container h3::after{
+  content:"";
+  display:block;
+  width:60px;
+  height:2px;
+  margin-top:6px;
+  background:linear-gradient(90deg,#ffd700,#ffb300,#ffd700);
+  border-radius:2px;
+}
+
+/* TEXTO */
+.footer-container p{
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* REDES SOCIALES */
+.social{
+  margin-top:15px;
+}
+
+.social a{
+  display:inline-block;
+  margin-right:14px;
+  font-size:40px;
+  color:#4a3200;
+  transition:0.3s;
+}
+
+/* EFECTO REDES */
+.social a:hover{
+  color:#fff8c0;
+  transform:scale(1.3) rotate(5deg);
+  text-shadow:
+  0 0 10px rgba(255,215,0,0.9),
+  0 0 20px rgba(255,215,0,0.6);
+}
+
+/* CONTACTO Y DIRECCION */
+.contacto p,
+.direccion p{
+  margin:8px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+}
+
+/* PIE INFERIOR (sin texto TJ) */
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  padding-top:20px;
+
+  /* línea separadora elegante */
+  border-top:2px solid rgba(255,215,0,0.5);
+
+  font-size:18px;
+  color:#4a3200;
+  letter-spacing:1px;
+  font-weight:500;
+
+  /* pequeño brillo elegante */
+  text-shadow:0 1px 3px rgba(255,215,0,0.3);
+
+  opacity:0.95;
+}
+.footer-bottom::before{
+content:"";
+display:block;
+width:80px;
+height:2px;
+background:linear-gradient(90deg,#ffd700,#ffb300,#ffd700);
+margin:0 auto 10px auto;
+border-radius:2px;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+
+  .footer-container{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:30px;
+  }
+
+  .social a{
+    margin:0 10px;
+  }
+
+}
